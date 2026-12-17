@@ -1950,12 +1950,10 @@ dialog::backdrop {
 }
 
 .zelle-qr img {
-    position: absolute;
-    width: 150%;
-    max-width: none;
-    height: auto;
-    left: -26%;
-    top: -80%;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .zelle-number {
