@@ -866,6 +866,28 @@ function renderCalendar() {
                 ${escapeHTML(availability)}
             </small>
         `;
+
+                    button.setAttribute(
+                'aria-label',
+                [
+                    modeName(slot.mode),
+                    slot.program === null
+                        ? t('Choose your program', 'Elige tu programa')
+                        : programName(slot.program),
+                    formatDate(slot.timestamp),
+                    timeRange(slot.timestamp),
+                    money(slot.price),
+                    availability
+                ].join(', ')
+            );
+
+            column.append(button);
+        });
+
+        grid.append(column);
+    }
+}
+            
         function renderSelection() {
         
             const container = $('#selected-class');
