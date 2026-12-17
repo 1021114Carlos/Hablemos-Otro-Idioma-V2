@@ -2551,3 +2551,14 @@ dialog::backdrop {
     font-size: 12px;
     font-weight: 700;
 }
+
+.calendar-slot.unavailable,
+.calendar-slot:disabled {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #E5E7EB;
+    border-color: #D1D5DB;
+    color: #6B7280;
+    cursor: not-allowed;
+}
