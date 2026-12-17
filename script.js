@@ -33,7 +33,7 @@ const config = {
 const state = {
     language: 'en',
     program: 'all',
-    mode: 'group',
+    mode: 'all',
     zone: 'America/Denver',
     week: 1,
     selected: null,
@@ -54,7 +54,10 @@ let toastTimer = null;
 /* Translation dictionary */
 
 const spanish = {
-
+    'booking.allTypes': 'Todas las clases',
+    'calendar.group': 'Clase grupal · $20',
+    'calendar.private': 'Clase privada · $30',
+    
     'nav.home': 'Inicio',
     'nav.programs': 'Programas',
     'nav.schedule': 'Horarios',
@@ -657,28 +660,31 @@ function generateSlots() {
 
     for (let day = 0; day < 7; day++) {
 
-        const isGroupDay = day < 4;
+        if (day === 6) {
+            continue;
+        }
 
-        const isPrivateDay =
-            day === 4 || day === 5;
+        const mode = day < 4
+            ? 'group'
+            : 'private';
 
         if (
-            state.mode === 'group' && !isGroupDay
-            || state.mode === 'private' && !isPrivateDay
+            state.mode !== 'all'
+            && state.mode !== mode
         ) {
             continue;
         }
 
         config.times.forEach((time, index) => {
 
-            const program = state.mode === 'group'
+            const program = mode === 'group'
                 ? config.schedule[day][index]
                 : state.program === 'all'
-                    ? 0
+                    ? null
                     : Number(state.program);
 
             if (
-                state.mode === 'group'
+                mode === 'group'
                 && state.program !== 'all'
                 && program !== Number(state.program)
             ) {
@@ -688,18 +694,26 @@ function generateSlots() {
             const timestamp = classTimestamp(day, time);
 
             slots.push({
-                key: slotKey(state.mode, timestamp),
+
+                key: slotKey(mode, timestamp),
+
                 day,
+
                 program,
-                mode: state.mode,
+
+                mode,
+
                 timestamp,
-                price: state.mode === 'private'
+
+                price: mode === 'private'
                     ? config.privatePrice
                     : config.groupPrice,
+
                 remaining: availableSeats(
-                    state.mode,
+                    mode,
                     timestamp
                 )
+
             });
         });
     }
@@ -783,6 +797,9 @@ function renderCalendar() {
 
             button.type = 'button';
             button.className = 'calendar-slot';
+            if (slot.mode === 'private') {
+                button.classList.add('private');
+            }
             button.dataset.slot = slot.key;
 
             if (past || full) {
@@ -820,60 +837,54 @@ function renderCalendar() {
             const language = classLanguage(slot);
 
             button.innerHTML = `
-                <strong>
-                    ${escapeHTML(timeRange(slot.timestamp))}
-                </strong>
-
-                <span>
-                    ${escapeHTML(programName(slot.program))}
-                </span>
-
-                ${language
-                    ? `<small>${escapeHTML(language)}</small>`
-                    : ''
-                }
-
-                <small>
-                    ${escapeHTML(availability)}
-                </small>
-            `;
-
-            button.setAttribute(
-                'aria-label',
-                [
-                    programName(slot.program),
-                    formatDate(slot.timestamp),
-                    timeRange(slot.timestamp),
-                    availability
-                ].join(', ')
-            );
-
-            column.append(button);
-        });
-
-        grid.append(column);
-    }
-}
-
-function renderSelection() {
-
-    const container = $('#selected-class');
-
-    if (!state.selected) {
-
-        container.innerHTML = `
-            <p>
-                ${t(
-                    'Select an available class to continue.',
-                    'Selecciona una clase disponible para continuar.'
+            <strong>
+                ${escapeHTML(timeRange(slot.timestamp))}
+            </strong>
+        
+            <span class="slot-type">
+                ${escapeHTML(modeName(slot.mode))}
+            </span>
+        
+            <span>
+                ${escapeHTML(
+                    slot.program === null
+                        ? t('Choose your program', 'Elige tu programa')
+                        : programName(slot.program)
                 )}
-            </p>
+            </span>
+        
+            ${language
+                ? `<small>${escapeHTML(language)}</small>`
+                : ''
+            }
+        
+            <span class="slot-price">
+                ${money(slot.price)}
+            </span>
+        
+            <small>
+                ${escapeHTML(availability)}
+            </small>
         `;
-
-        $('#continue-enrollment').disabled = true;
-
-        return;
-    }
+        function renderSelection() {
+        
+            const container = $('#selected-class');
+        
+            if (!state.selected) {
+        
+                container.innerHTML = `
+                    <p>
+                        ${t(
+                            'Select an available class to continue.',
+                            'Selecciona una clase disponible para continuar.'
+                        )}
+                    </p>
+                `;
+        
+                $('#continue-enrollment').disabled = true;
+        
+                return;
+            }
 
     const slot = state.selected;
 
@@ -943,6 +954,28 @@ function selectSlot(key) {
 
     state.selected = { ...slot };
 
+if (
+    slot.mode === 'private'
+    && slot.program === null
+) {
+
+    const choice = window.prompt(
+        t(
+            'Choose your program:\n1. Spanish\n2. English\n3. Financial Education',
+            'Elige tu programa:\n1. Español\n2. Inglés\n3. Educación financiera'
+        )
+    );
+
+    if (!['1', '2', '3'].includes(choice)) {
+        state.selected = null;
+        renderCalendar();
+        renderSelection();
+        return;
+    }
+
+    state.selected.program = Number(choice) - 1;
+}
+
     renderCalendar();
     renderSelection();
 }
@@ -995,7 +1028,7 @@ function showView(view) {
     });
 }
 
-function startEnrollment(program = 'all', mode = 'group') {
+function startEnrollment(program = 'all', mode = 'all') {
 
     state.program = String(program);
     state.mode = mode;
@@ -2015,7 +2048,7 @@ document.addEventListener('click', event => {
 
         startEnrollment(
             element.dataset.course,
-            'group'
+            'all'
         );
 
         return;
@@ -2083,7 +2116,7 @@ document.addEventListener('click', event => {
 
         case 'new-booking':
 
-            startEnrollment('all', 'group');
+            startEnrollment('all', 'all');
 
             break;
     }
