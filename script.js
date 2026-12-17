@@ -816,7 +816,7 @@ function renderCalendar() {
                 String(selected)
             );
 
-            cconst availability = past
+            const availability = past
                 ? t('Past class', 'Clase pasada')
                 : full
                     ? t('FULLY BOOKED', 'CUPO AGOTADO')
