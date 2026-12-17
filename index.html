@@ -674,17 +674,17 @@
                             </label>
 
                             <select id="class-type">
-
-                                <option value="group"
-                                        data-i18n="booking.group">
+                                <option value="all" data-i18n="booking.allTypes" selected>
+                                    All classes
+                                </option>
+                            
+                                <option value="group" data-i18n="booking.group">
                                     Group class
                                 </option>
-
-                                <option value="private"
-                                        data-i18n="booking.private">
+                            
+                                <option value="private" data-i18n="booking.private">
                                     Private class
                                 </option>
-
                             </select>
 
                         </div>
@@ -755,25 +755,32 @@
 
                         <span>
                             <i class="legend-dot available"></i>
-                            <span data-i18n="calendar.available">
-                                Available
+                            <span data-i18n="calendar.group">
+                                Group class · $20
                             </span>
                         </span>
-
+                    
+                        <span>
+                            <i class="legend-dot private"></i>
+                            <span data-i18n="calendar.private">
+                                Private class · $40
+                            </span>
+                        </span>
+                    
                         <span>
                             <i class="legend-dot limited"></i>
                             <span data-i18n="calendar.limited">
-                                Limited
+                                Limited availability
                             </span>
                         </span>
-
+                    
                         <span>
                             <i class="legend-dot unavailable"></i>
                             <span data-i18n="calendar.full">
-                                Full
+                                Unavailable
                             </span>
                         </span>
-
+                    
                     </div>
 
                     <div class="calendar-reveal"
