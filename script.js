@@ -384,7 +384,6 @@ function paymentName(method) {
 
     return {
         card: t('Credit card', 'Tarjeta de crédito'),
-        ach: 'ACH',
         zelle: 'Zelle®'
     }[method] || method;
 }
