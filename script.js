@@ -1177,15 +1177,10 @@ function renderPaymentDetails() {
 
     message.className = 'demo-notice';
 
-    message.textContent = state.method === 'card'
-        ? t(
-            'Credit card processing is not connected. No card information is required.',
-            'El procesamiento de tarjetas no está conectado. No se requiere información de tarjeta.'
-        )
-        : t(
-            'ACH processing is not connected. No bank account information is required.',
-            'El procesamiento ACH no está conectado. No se requiere información bancaria.'
-        );
+    message.textContent = t(
+    'Credit card processing is not connected. No card information is required.',
+    'El procesamiento de tarjetas no está conectado. No se requiere información de tarjeta.'
+    );
 
     container.append(message);
 }
