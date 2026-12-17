@@ -202,7 +202,7 @@ const spanish = {
     'payment.scan': 'Escanea para pagar',
     'payment.copy': 'Copiar número de pago',
     'payment.instructions':
-        'Abre la aplicación de tu banco y escanea el código QR.',
+        'Abre Zelle® desde la aplicación móvil de tu banco. Escanea el código QR si tu aplicación lo permite, o copia e introduce el número de pago manualmente.',
     'payment.verify':
         'Verifica el destinatario y el monto antes de enviar dinero.',
     'payment.notice':
