@@ -683,14 +683,6 @@ function generateSlots() {
                     ? null
                     : Number(state.program);
 
-            if (
-                mode === 'group'
-                && state.program !== 'all'
-                && program !== Number(state.program)
-            ) {
-                return;
-            }
-
             const timestamp = classTimestamp(day, time);
 
             slots.push({
@@ -827,7 +819,7 @@ function renderCalendar() {
             const availability = past
                 ? t('Past class', 'Clase pasada')
                 : full
-                    ? t('Full', 'Completo')
+                    ? t('Full booked', 'cupo agotado')
                     : slot.mode === 'private'
                         ? t('Available', 'Disponible')
                         : `${slot.remaining} ${
