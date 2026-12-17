@@ -783,7 +783,7 @@ function renderCalendar() {
             const full = slot.remaining <= 0;
 
             const limited =
-                slot.remaining <= 2
+                slot.remaining <= 3
                 && slot.mode === 'group'
                 && !full;
 
@@ -816,15 +816,13 @@ function renderCalendar() {
                 String(selected)
             );
 
-            const availability = past
+            cconst availability = past
                 ? t('Past class', 'Clase pasada')
                 : full
-                    ? t('Full booked', 'cupo agotado')
-                    : slot.mode === 'private'
-                        ? t('Available', 'Disponible')
-                        : `${slot.remaining} ${
-                            t('seats left', 'cupos libres')
-                        }`;
+                    ? t('FULLY BOOKED', 'CUPO AGOTADO')
+                    : limited
+                        ? t('Limited', 'Disponibilidad limitada')
+                        : t('Available', 'Disponible');
 
             const language = classLanguage(slot);
 
