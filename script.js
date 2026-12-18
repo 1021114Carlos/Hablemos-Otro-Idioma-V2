@@ -9,7 +9,7 @@ const config = {
     baseZone: 'America/Denver',
     zelleNumber: '5056928033',
     groupPrice: 20,
-    privatePrice: 40,
+    privatePrice: 30,
     groupCapacity: 5,
     duration: 60,
     storageKey: 'hoi-v2-bookings',
@@ -179,7 +179,7 @@ const spanish = {
 
     'faq.question2': '¿Cuánto cuesta una clase?',
     'faq.answer2':
-        'Las clases grupales cuestan $20 por persona. Las clases privadas cuestan $40 por hora.',
+        'Las clases grupales cuestan $20 por persona. Las clases privadas cuestan $30 por hora.',
 
     'faq.question3': '¿Puedo reservar una clase privada?',
     'faq.answer3':
