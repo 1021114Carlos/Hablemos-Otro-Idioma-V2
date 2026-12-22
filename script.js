@@ -164,11 +164,13 @@ const spanish = {
     'instructor.credentials': 'Formación profesional',
 
     'credentials.interpreting':
-        'Interpretación inglés–español — Immigration Justice Campaign',
+    'credentials.score': 'Traducción inglés–español — Voluntarios de SCORE',
+    'credentials.finance': 'Certificado en Finanzas — MIT (edX)',
+    'Interpretación inglés–español — Immigration Justice Campaign',
     'credentials.mathematics':
-        'Licenciatura en Matemáticas',
+    'Licenciatura en Matemáticas',
     'credentials.data':
-        'Certificado en Ciencia de Datos',
+    'Certificado en Ciencia de Datos',
 
     'faq.eyebrow': 'INFORMACIÓN IMPORTANTE',
     'faq.title': 'Preguntas frecuentes',
