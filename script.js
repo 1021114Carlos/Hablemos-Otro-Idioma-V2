@@ -164,9 +164,11 @@ const spanish = {
     'instructor.credentials': 'Formación profesional',
 
     'credentials.interpreting':
-        'credentials.score': 'Traducción inglés–español — Voluntarios de SCORE',
-    'credentials.finance': 'Certificado en Finanzas — MIT (edX)',
         'Interpretación inglés–español — Immigration Justice Campaign',
+    'credentials.score':
+        'Traducción inglés–español — Voluntarios de SCORE',
+    'credentials.finance':
+        'Certificado en Finanzas — MIT Learn',
     'credentials.mathematics':
         'Licenciatura en Matemáticas',
     'credentials.data':
