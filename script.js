@@ -31,7 +31,7 @@ const config = {
 };
 
 const state = {
-    language: 'en',
+    language: 'es',
     program: 'all',
     mode: 'all',
     zone: 'America/Denver',
