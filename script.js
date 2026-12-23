@@ -248,14 +248,14 @@ function translate(root = document) {
 
             element.append(
                 document.createTextNode(
-                    t('New languages.', 'Nuevos idiomas.')
+                    t('Improve your English.', 'Nuevos idiomas.')
                 )
             );
 
             const highlight = document.createElement('span');
 
             highlight.textContent = t(
-                'New possibilities.',
+                'Expand your opportunities.',
                 'Nuevas posibilidades.'
             );
 
