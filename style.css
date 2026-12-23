@@ -2563,3 +2563,22 @@ dialog::backdrop {
     color: #6B7280;
     cursor: not-allowed;
 }
+
+/* Language button flags */
+
+#language-toggle {
+    font-size: 0;
+}
+
+#language-toggle::before {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+html[lang="en"] #language-toggle::before {
+    content: "🇺🇸";
+}
+
+html[lang="es"] #language-toggle::before {
+    content: "🇭🇳";
+}
