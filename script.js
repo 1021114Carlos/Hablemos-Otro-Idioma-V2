@@ -851,10 +851,6 @@ function renderCalendar() {
                 : ''
             }
         
-            <span class="slot-price">
-                ${money(slot.price)}
-            </span>
-        
             <small>
                 ${escapeHTML(availability)}
             </small>
